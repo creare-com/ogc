@@ -383,3 +383,12 @@ def test_get_legend_graphic_with_percent_and_caret_in_layer_name_returns_200(
     assert response.status_code == 200
     assert response.content_type.split(";")[0] == expected_content_type
     assert expected_signature in response.data
+
+
+@pytest.mark.parametrize("char", ["/", "+", "-", ";", "=", " "])
+def test_ogc_render_allowlist_preserves_format_characters(client, char):
+    """The allowlist preserves the characters used in output format values (e.g. "image/png; mode=8bit")."""
+    value = f"a{char}b"
+    with patch.object(core.OGC, "handle_wms_kv", autospec=True, return_value="<ok/>") as handle_wms_kv:
+        client.get("/ogc", query_string={"SERVICE": "WMS", "VALUE": value})
+    assert handle_wms_kv.call_args.args[1]["value"] == value
