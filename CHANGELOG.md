@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4
+### Introduction
+Fix character allowlist for query parameters.
+
+### Bugfixes
+* Fix character allowlist so valid output format query parameters pass through unchanged.
+
 ## 1.0.3
 ### Introduction
 Add additional WMTS tile matrix set options and new legend graphic options.
