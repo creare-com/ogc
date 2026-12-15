@@ -38,6 +38,7 @@ dependencies = [
     'traitlets',
     'pygeoapi==0.22.0',
     'shapely',
+    'six',
     'numpy',
     'traitlets',
     'werkzeug',
